@@ -6,10 +6,13 @@
 - [x] v0.4 — live physics map, any provider (IMAP relay + Outlook sign-in), insights, Gmail/Sieve filter exports, map PNG — #4, #7–#10 (released as v0.4.0)
 
 - [x] v0.6 — premium design with company logos, colour classes and filters, free placement, group selection — #12–#14 (released as v0.6.0)
+- [x] v0.7 — read and act on mail (archive, trash, spam, mark read, bulk clean), RFC 8058 one-click unsubscribe relay, Arabic and French UI, Google sign-in on — #5, #17–#20 (released as v0.7.0)
 
 ## Next
-- Optional in-app bulk archive (needs the restricted `gmail.modify` scope) and RFC 8058 one-click POST (blocked by CORS in browsers, so it needs a relay).
+- Microsoft sign-in client ID (#22).
+- Google verification of the restricted `gmail.modify` scope, so Gmail sign-in works for everyone, not only test users.
 
 ## Notes for contributors / LLM agents
-- Keep it client-side and request the narrowest scope.
+- Keep it client-side. Fetch bodies only on open, change mail only after a confirmation, never delete permanently.
+- Every string goes into all three languages in `src/i18n.tsx`.
 - Do not add map colours beyond the three categories.
