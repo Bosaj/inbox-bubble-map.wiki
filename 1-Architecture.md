@@ -11,6 +11,12 @@ Client-side React + Vite app. Server code is limited to stateless Vercel Functio
 6. **Act.** A `Mailbox` (`mailbox.ts`; Gmail, Outlook, IMAP or demo) lists a sender's messages, opens one body on demand, and applies confirmed actions (read/unread, archive, trash, spam). `applyToMessages` updates the loaded headers so the map redraws and emptied senders pop.
 7. **Language.** `i18n.tsx` holds English, French and Arabic strings; Arabic switches the document to `dir="rtl"`.
 
+## Accounts and sync
+- **Stay signed in (Gmail).** `/api/google/login` starts the OAuth code flow with PKCE; `/api/google/callback` exchanges the code and seals the refresh token (AES-256-GCM, key via HKDF from `SESSION_SECRET` or `GOOGLE_CLIENT_SECRET`) into an httpOnly, Secure, SameSite=Lax cookie scoped to `/api/google`. `/api/google/session` returns status (GET), a short-lived access token (POST, same-origin) or logs out by revoking at Google (DELETE). No server-side storage.
+- **Cache.** `src/lib/store.ts` keeps the signed-in mailbox's headers plus the Gmail `historyId` in IndexedDB (memory fallback). The map renders from it instantly.
+- **Incremental sync.** `gmailChanges()` reads `users.history.list` since the checkpoint; `foldHistory()` turns it into adds / removals / label changes; `applyChanges()` merges into the cache. A 404 checkpoint triggers a full rebuild.
+- **Fallback.** Without `GOOGLE_CLIENT_SECRET`, Google sign-in uses the GIS popup for the current tab; cache and sync still work.
+
 ## Display
 - Colour modes: type (3 validated categorical hues), unread rate and last seen (single-hue sequential ramps), can-unsubscribe (2 classes).
 - Layouts: Orbit (radial recency), Clusters (anchors per type), Free (collide + drift only). Dragged bubbles stay pinned; groups move together.
