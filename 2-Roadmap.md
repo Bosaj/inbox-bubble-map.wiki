@@ -9,6 +9,7 @@
 - [x] v0.7 — read and act on mail (archive, trash, spam, mark read, bulk clean), RFC 8058 one-click unsubscribe relay, Arabic and French UI, Google sign-in on — #5, #17–#20 (released as v0.7.0)
 - [x] v0.8 — stay signed in (server OAuth + sealed cookie), on-device cache, incremental Gmail sync, account menu — #27 (released as v0.8.0)
 - [x] v0.9 — whole-mailbox backfill, Outlook stays signed in, Microsoft sign-in on — #22, #29 (released as v0.9.0)
+- [x] v0.10 — installable PWA, listen to an email, font preload (Lighthouse 95–100) — #31 (released as v0.10.0–v0.10.1)
 
 ## Next
 - Google verification of the restricted `gmail.modify` scope, so Gmail sign-in works for everyone, not only test users.
